@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>낙원 스크랩</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+
+        /* 헤더 */
+        header {
+            background: linear-gradient(135deg, #4a90e2 0%, #5ba3f5 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(74, 144, 226, 0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* NW 로고 */
+        .nw-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff8c42 0%, #ff9d5c 100%);
+            border-radius: 12px;
+            color: white;
+            font-weight: 900;
+            font-size: 1.3rem;
+            letter-spacing: -1px;
+            box-shadow: 0 3px 10px rgba(255, 140, 66, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nw-logo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .nw-logo span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* 네이버 블로그 버튼 - 로고 옆 */
+        .blog-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #03c75a;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(3, 199, 90, 0.3);
+            margin-left: 0.5rem;
+        }
+
+        .blog-btn:hover {
+            background: #02b350;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(3, 199, 90, 0.4);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* 모바일 메뉴 버튼 */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 50%, #e0f6ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path fill="rgba(255,255,255,0.1)" d="M0 300 Q300 200 600 300 T1200 300 L1200 600 L0 600 Z"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #34495e;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #ff8c42;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.5);
+            background: #ff9d5c;
+        }
+
+        .highlight-badge {
+            display: inline-block;
+            background: #4ecdc4;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(78, 205, 196, 0.3);
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #4a90e2;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff8c42;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* 서비스 섹션 */
+        .services {
+            background: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid #e8f4f8;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.15);
+            border-color: #4a90e2;
+        }
+
+        .service-card.main-service {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e8f0 100%);
+            border-color: #4a90e2;
+            border-width: 3px;
+            grid-column: span 2;
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #4a90e2;
+            font-weight: 700;
+        }
+
+        .service-card.main-service h3 {
+            color: #2c5aa0;
+        }
+
+        .service-percentage {
+            display: inline-block;
+            background: #4ecdc4;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        /* 재료 섹션 */
+        .materials {
+            background: #f0f7fa;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .material-item {
+            text-align: center;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border: 2px solid #e8f4f8;
+        }
+
+        .material-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.12);
+            border-color: #4a90e2;
+        }
+
+        .material-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .material-item h3 {
+            color: #4a90e2;
+            font-weight: 700;
+        }
+
+        /* 프로세스 섹션 */
+        .process {
+            background: linear-gradient(135deg, #4a90e2 0%, #5ba3f5 100%);
+            color: white;
+        }
+
+        .process .section-title {
+            color: white;
+        }
+
+        .process .section-title::after {
+            background: #ffd700;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .process-step:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            background: #ff8c42;
+            border-radius: 50%;
+            line-height: 70px;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 140, 66, 0.3);
+        }
+
+        /* 갤러리 */
+        .gallery {
+            background: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            background: linear-gradient(135deg, #87ceeb 0%, #4a90e2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(74, 144, 226, 0.2);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+        }
+
+        /* 연락처 */
+        .contact {
+            background: #f0f7fa;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid #e8f4f8;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.15);
+            border-color: #4a90e2;
+        }
+
+        .contact-card h3 {
+            color: #4a90e2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* 푸터 */
+        footer {
+            background: linear-gradient(135deg, #2c5aa0 0%, #4a90e2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: linear-gradient(135deg, #4a90e2 0%, #2c5aa0 100%);
+                width: 100%;
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: left 0.3s;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.5rem 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-right {
+                gap: 0.5rem;
+            }
+
+            .nw-logo {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .blog-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+                margin-left: 0.3rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .service-card.main-service {
+                grid-column: span 1;
+            }
+
+            .services-grid,
+            .materials-grid,
+            .process-steps,
+            .gallery-grid,
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+
+            .logo-container {
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .service-card,
+            .material-item,
+            .contact-card {
+                padding: 1.5rem;
+            }
+
+            .service-icon,
+            .material-icon {
+                font-size: 3rem;
+            }
+
+            .nw-logo {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* 스크롤 애니메이션 */
+        [data-aos] {
+            pointer-events: none;
+        }
+        .aos-animate {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <div class="nw-logo">
+                    <span>NW</span>
+                </div>
+                <div class="logo">낙원 스크랩</div>
+                <a href="https://blog.naver.com/PostList.naver?blogId=nakwonscrap" target="_blank" class="blog-btn" title="네이버 블로그">N</a>
+            </div>
+            <div class="nav-right">
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#services">서비스</a></li>
+                <li><a href="#materials">매입품목</a></li>
+                <li><a href="#process">매입절차</a></li>
+                <li><a href="#contact">연락처</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="home" data-aos="fade-in">
+        <div class="hero-content">
+            <div class="highlight-badge" data-aos="fade-up">최고가 매입 보장</div>
+            <h1 data-aos="fade-up">금속 스크랩 전문 매입</h1>
+            <p data-aos="fade-up" data-aos-delay="200">알루미늄, 비철 등 모든 금속 스크랩을<br>공정한 시세로 즉시 매입합니다</p>
+            <a href="#contact" class="cta-button" data-aos="fade-up" data-aos-delay="400">📞 지금 매입 문의하기</a>
+        </div>
+    </section>
+
+    <!-- 서비스 섹션 -->
+    <section class="services" id="services">
+        <h2 class="section-title" data-aos="fade-up">주요 서비스</h2>
+        <div class="services-grid">
+            <div class="service-card main-service" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon">💰</div>
+                <h3>금속 스크랩 전문 매입 <span class="service-percentage">주업무 80%</span></h3>
+                <p>알루미늄, 구리, 스테인리스, 철강 등 모든 금속 스크랩을 공정한 시세로 즉시 매입합니다. 현금 지급, 빠른 거래가 가능합니다.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon">🏭</div>
+                <h3>공장 부산물 매입</h3>
+                <p>제조업체의 금속 잔재물, 불량품, 폐기물을 전문적으로 매입하여 재활용합니다.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon">🏗️</div>
+                <h3>공사현장 잔해 매입</h3>
+                <p>건설현장의 철근, 파이프, 금속 구조물 등 건설 잔해를 체계적으로 매입합니다.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-icon">🚚</div>
+                <h3>현장 방문 수거 서비스 <span class="service-percentage">보조 20%</span></h3>
+                <p>대량 매입 시 현장 방문하여 수거해 드립니다. 무료 견적 및 운반 서비스를 제공합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 재료 섹션 -->
+    <section class="materials" id="materials">
+        <h2 class="section-title" data-aos="fade-up">매입 품목</h2>
+        <div class="materials-grid">
+            <div class="material-item" data-aos="zoom-in" data-aos-delay="100">
+                <div class="material-icon">🔩</div>
+                <h3>알루미늄</h3>
+                <p>알루미늄 스크랩, 호일, 프로파일 등</p>
+            </div>
+            <div class="material-item" data-aos="zoom-in" data-aos-delay="200">
+                <div class="material-icon">⚙️</div>
+                <h3>구리</h3>
+                <p>구리선, 구리파이프, 구리판 등</p>
+            </div>
+            <div class="material-item" data-aos="zoom-in" data-aos-delay="300">
+                <div class="material-icon">🔧</div>
+                <h3>스테인리스</h3>
+                <p>스테인리스 파이프, 판재, 구조물 등</p>
+            </div>
+            <div class="material-item" data-aos="zoom-in" data-aos-delay="400">
+                <div class="material-icon">⛓️</div>
+                <h3>철강류</h3>
+                <p>철근, 철판, 파이프, 구조철 등</p>
+            </div>
+            <div class="material-item" data-aos="zoom-in" data-aos-delay="500">
+                <div class="material-icon">🔗</div>
+                <h3>기타 비철금속</h3>
+                <p>납, 아연, 니켈 등 각종 비철금속</p>
+            </div>
+            <div class="material-item" data-aos="zoom-in" data-aos-delay="600">
+                <div class="material-icon">📦</div>
+                <h3>혼합 금속</h3>
+                <p>복합재료, 전자제품 폐기물 등</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로세스 섹션 -->
+    <section class="process" id="process">
+        <h2 class="section-title" data-aos="fade-up">매입 절차</h2>
+        <div class="process-steps">
+            <div class="process-step" data-aos="fade-right" data-aos-delay="100">
+                <div class="step-number">1</div>
+                <h3>매입 문의</h3>
+                <p>전화 또는 온라인으로 매입 품목과 양을 알려주세요</p>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="200">
+                <div class="step-number">2</div>
+                <h3>시세 견적</h3>
+                <p>현재 시세 기준으로 정확한 매입 가격을 즉시 안내해드립니다</p>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="300">
+                <div class="step-number">3</div>
+                <h3>매입 진행</h3>
+                <p>합의된 가격으로 즉시 현금 지급하며 매입을 진행합니다</p>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="400">
+                <div class="step-number">4</div>
+                <h3>거래 완료</h3>
+                <p>빠르고 깔끔하게 거래를 완료합니다. 재거래 고객 우대!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 갤러리 -->
+    <section class="gallery">
+        <h2 class="section-title" data-aos="fade-up">매입 현장</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-aos="flip-left" data-aos-delay="100">
+                금속 스크랩 매입
+            </div>
+            <div class="gallery-item" data-aos="flip-left" data-aos-delay="200">
+                공장 부산물 매입
+            </div>
+            <div class="gallery-item" data-aos="flip-left" data-aos-delay="300">
+                현장 방문 수거
+            </div>
+            <div class="gallery-item" data-aos="flip-left" data-aos-delay="400">
+                즉시 현금 지급
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section class="contact" id="contact">
+        <h2 class="section-title" data-aos="fade-up">연락처</h2>
+        <div class="contact-info">
+            <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+                <h3>📞 전화 문의</h3>
+                <p>010-5043-5913</p>
+                <p>평일 09:00 - 18:00</p>
+            </div>
+            <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+                <h3>📍 주소</h3>
+                <p>충남 아산시 둔포면 장영실로 929-36</p>
+                <p>방문 상담 가능</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <p>&copy; 2024 금속스크랩 매입 전문업체. All rights reserved.</p>
+        <p>공정한 시세로 최고가 매입 보장합니다.</p>
+        <p>#기리꼬 #알루미늄 #고철 #스텐 #양분</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS 초기화
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100,
+            disable: window.innerWidth < 768 ? 'mobile' : false
+        });
+
+        // 모바일 메뉴 토글
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 메뉴 링크 클릭 시 메뉴 닫기
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 헤더 스크롤 효과
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                header.style.background = 'linear-gradient(135deg, rgba(74, 144, 226, 0.95) 0%, rgba(91, 163, 245, 0.95) 100%)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #4a90e2 0%, #5ba3f5 100%)';
+                header.style.backdropFilter = 'none';
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
